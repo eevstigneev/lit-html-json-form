@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "alwaysStrict": true,
+    "declaration": true,
+    "downlevelIteration":true,
+    "esModuleInterop": true,
+    "experimentalDecorators": true,
+    "lib": ["dom", "es2018"],
+    "moduleResolution": "node",
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitAny": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "strict": true,
+    "target": "es2018",
+    "outDir": "./lib",
+    "compilerOptions": {
+      "plugins": [
+        {
+          "name": "typescript-lit-html-plugin"
+        }
+      ]
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "lib", "es"]
+}
