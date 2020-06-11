@@ -1,0 +1,14 @@
+{
+  "name": "lit-html-json-form",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+	"postinstall": "lerna bootstrap",
+	"bootstrap": "lerna bootstrap",
+	"build": "lerna run --stream build",
+	"start": "lerna run start --stream --parallel"
+  },
+  "devDependencies": {
+    "lerna": "^3.22.1"
+  }
+}
