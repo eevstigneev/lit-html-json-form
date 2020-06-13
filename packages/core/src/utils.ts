@@ -1,30 +1,19 @@
 import { getSchemaByPointer  } from './json-schema-traverse';
-import { SchemaLocalRef, FormMiddlewareProps, JSONSchema7, SchemaTypes } from './shared';
+import { SchemaLocalRef, JSONSchema} from './shared';
+import {isObject} from "./shared/is";
 
-export function toJSONSchemaPath(dataPath: (string | number)[]): string {
-  return dataPath.map((key) => (typeof key === 'number' ? `[${key}]` : '.' + key)).join('');
-}
-
-export function isSchemaType(schema: JSONSchema7, type: SchemaTypes[] | SchemaTypes): Boolean {
-  const schemaType: SchemaTypes[] = Array.isArray(schema.type) ? schema.type : [schema.type];
-  return Array.isArray(type)
-    ? type.some(t => schemaType.indexOf(t) !== -1)
-    : schemaType.indexOf(type) !== -1;
-}
-
-export function isRequired({ parent, dataPath }: FormMiddlewareProps): boolean {
-  const field = dataPath[dataPath.length - 1];
-  return !!(
-    parent &&
-    typeof parent.schema !== 'boolean' &&
-    parent.schema.required &&
-    typeof field === 'string' &&
-    parent.schema.required.includes(field)
-  );
+export function retrieveSchema(schema:JSONSchema, rootSchema = {}, formData = {}) {
+  if (!isObject(schema)) {
+    return {};
+  }
+  if ("allOf" in schema) {
+    console.warn("unsupported subschemas allOf:\n");
+  }
+  return schema;
 }
 
 function resolveSchemaRef(
-  rootSchema: JSONSchema7,
+  rootSchema: JSONSchema,
   refs: { [key: string]: SchemaLocalRef },
   ref: string
 ): SchemaLocalRef | null {
@@ -35,8 +24,7 @@ function resolveSchemaRef(
     if (ref.startsWith('#/')) {
       result = getSchemaByPointer(rootSchema, ref);
     } else if (ref.startsWith('#')) {
-      const id = ref;
-      result = refs[id];
+      result = refs[ref];
     }
     if (!result) return null;
     if (typeof result.schema !== 'object' || !result.schema.$ref) {

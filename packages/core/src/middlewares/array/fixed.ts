@@ -1,6 +1,6 @@
 import {repeat} from "lit-html/directives/repeat";
 import {FormMiddlewareProps, nullFn} from '../../shared';
-import {isSchemaType} from "../../utils";
+import {isSchemaType} from "../../shared/is";
 
 export default (props: FormMiddlewareProps) => {
   const { schema, schemaPath, dataPath, onChange, MiddlewareComponent, next } = props;

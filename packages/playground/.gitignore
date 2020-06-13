@@ -37,7 +37,7 @@ yarn-error.log*
 jsconfig.json
 
 # Outputs
-lib/
+dist/
 
 # snapshot size
 .size-snapshot.json

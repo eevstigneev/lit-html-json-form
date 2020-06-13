@@ -1,27 +1,29 @@
 // import Ajv from 'ajv';
 import {TemplateResult} from 'lit-html/lib/template-result';
-import {JSONSchema7, JSONSchema7Definition, JSONSchema7TypeName} from "json-schema";
+import {JSONSchema7, JSONSchema7TypeName} from "json-schema";
 
-export { TemplateResult, JSONSchema7, JSONSchema7Definition };
-export type SchemaTypes = JSONSchema7TypeName | undefined;
-export type SchemaItemAny = {
-  title?: string,
-  type: SchemaTypes | SchemaTypes[],
+type JSONSchemaEnumNames = {
+  enumNames?: (string | number)[]
 }
+/** Missing 'enumNames' for unknown reason */
+export type JSONSchema = JSONSchema7 & JSONSchemaEnumNames;
+export type JSONSchemaDefinition = JSONSchema | boolean;
+export type JSONSchemaTypeName = JSONSchema7TypeName;
+export type SchemaTypes = JSONSchemaTypeName | undefined;
 
 export type MiddlewarePropNext = ((props: unknown) => TemplateResult | null) | null;
 export type MiddlewareProps<P = {}> = P & { next: MiddlewarePropNext }
 export interface ComponentType<P = {}> {
   (props: MiddlewareProps<P>): TemplateResult | null
 }
-
+export type SchemaLocalRefPath = (string | number)[];
 export interface SchemaLocalRef {
-  schema: JSONSchema7Definition;
-  path: (string | number)[];
+  schema: JSONSchemaDefinition;
+  path: SchemaLocalRefPath;
 }
 
 export interface FormMiddlewareProps<FP = {}> extends MiddlewareProps {
-  schema: JSONSchema7Definition;
+  schema: JSONSchemaDefinition;
   parent: FormMiddlewareProps | null;
   data: unknown;
   onChange: Function;
@@ -36,7 +38,7 @@ export interface FormMiddlewareProps<FP = {}> extends MiddlewareProps {
 }
 
 export interface FormProps {
-  schema: JSONSchema7;
+  schema: JSONSchema;
   middlewares: ComponentType<FormMiddlewareProps> | ComponentType<FormMiddlewareProps>[];
   data?: unknown;
   onChange?: (data: unknown) => void;

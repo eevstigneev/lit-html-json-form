@@ -1,13 +1,20 @@
-import {html} from 'haunted';
-import {TemplateResult} from "../../lib/shared";
+import {html, TemplateResult} from 'lit-html';
 
 interface IAlertProps {
-  title: string,
-  description: string,
-  type: string,
+  title?: string,
+  description?: string,
+  type?: string,
+  showIcon?: boolean
 }
 
-function Alert({title, description, type}: IAlertProps):TemplateResult {
+function Alert(
+  {
+    title = '',
+    description = '',
+    type = 'info',
+    showIcon = false
+  }: IAlertProps
+):TemplateResult {
   return html`
     <div class="alert alert-${type}" role="alert">
         <div class="glyphicon glyphicon-exclamation-sign"></div>

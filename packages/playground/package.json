@@ -9,7 +9,7 @@
     "dist"
   ],
   "dependencies": {
-    "@lhjf/ui": "../ui",
+    "@lhjf/ui": "file:../ui",
     "haunted": ">=4.7.0",
     "lit-html": ">=1.2.1"
   },

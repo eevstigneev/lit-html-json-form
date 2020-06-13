@@ -5,6 +5,11 @@ import html from '@rollup/plugin-html';
 import {terser} from 'rollup-plugin-terser';
 import {sizeSnapshot} from "rollup-plugin-size-snapshot";
 
+const htmlConfig = {
+  title: 'Lit HTML JSON Playgroup',
+  // filename: './public/index.html'
+};
+
 export default [{
   input: 'src/index.ts',
   output: [{ file: 'dist/index.r.min.js', format: 'iife' }],

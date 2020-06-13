@@ -20,10 +20,10 @@
     "lit-html": ">=1.2.1"
   },
   "dependencies": {
+    "@lhjf/core": "file:../core",
     "@types/json-schema": "^7.0.4",
     "@types/ramda": "^0.27.6",
-    "ramda": "^0.27.0",
-    "@lhjf/core": "../core"
+    "ramda": "^0.27.0"
   },
   "devDependencies": {
     "rimraf": "^3.0.2",
