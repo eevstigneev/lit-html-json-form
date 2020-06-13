@@ -4,15 +4,10 @@ import typescript from 'rollup-plugin-typescript2'
 export default {
   input: 'src/index.ts',
   output: [
-    {
-      file: pkg.main,
-      format: 'cjs',
-    },
-    {
-      file: pkg.module,
-      format: 'es',
-    },
+    { file: pkg.main, format: 'cjs' },
+    { file: pkg.module, format: 'es' },
   ],
+  sourcemap: true,
   external: [
     ...Object.keys(pkg.dependencies || {}),
     ...Object.keys(pkg.peerDependencies || {}),
@@ -20,7 +15,6 @@ export default {
   plugins: [
     typescript({
       tsconfig: "tsconfig.json",
-      typescript: require('typescript'),
     }),
   ],
 }

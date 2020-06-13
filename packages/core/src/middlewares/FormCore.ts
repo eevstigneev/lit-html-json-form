@@ -1,7 +1,6 @@
 import compose from "../compose";
 import { emptyFn, FormProps, TemplateResult} from "../shared";
 
-
 export const FormCore = (props: FormProps):TemplateResult | null => {
   const {
     schema = {},
